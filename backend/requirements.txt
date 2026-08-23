@@ -1,0 +1,17 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-dotenv==1.0.1
+sqlalchemy==2.0.30
+pymysql==1.1.1
+pydantic-settings==2.2.1
+python-multipart==0.0.9
+pyzbar==0.1.9
+opencv-python-headless==4.9.0.80
+pytesseract==0.3.10
+ultralytics==8.4.92
+torch==2.13.0
+torchvision==0.18.0
+passlib==1.7.4
+bcrypt==4.0.1
+python-jose[cryptography]==3.3.0
+reportlab==4.2.0

@@ -1,0 +1,44 @@
+/* frontend/src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply bg-paper text-ink font-body;
+  overflow: hidden;   /* prevent the whole page from scrolling */
+}
+
+/* Registration-mark signature motif */
+.reg-mark {
+  position: relative;
+}
+.reg-mark::before,
+.reg-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  opacity: 0.5;
+}
+.reg-mark::before { width: 14px; height: 1px; top: 50%; left: -7px; }
+.reg-mark::after  { width: 1px; height: 14px; left: 50%; top: -7px; }
+
+@keyframes scan-sweep {
+  0%   { transform: translateY(-10%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+.scan-line {
+  animation: scan-sweep 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line { animation: none; }
+}

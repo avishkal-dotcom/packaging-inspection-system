@@ -1,0 +1,67 @@
+# ══════════════════════════════════════════════════════════════
+# Secrets — never commit these
+# ══════════════════════════════════════════════════════════════
+.env
+.env.*
+!.env.example
+
+# ══════════════════════════════════════════════════════════════
+# Python / Backend
+# ══════════════════════════════════════════════════════════════
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+env/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ══════════════════════════════════════════════════════════════
+# Node / Frontend (Vite + React)
+# ══════════════════════════════════════════════════════════════
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ══════════════════════════════════════════════════════════════
+# Trained model weights — large binary files, do not belong in git.
+# These are build artefacts (produced by dataset/VOC2007/train_*.py),
+# not source code — regenerate them locally rather than tracking them.
+# ══════════════════════════════════════════════════════════════
+ai_models/
+*.pt
+*.pth
+*.onnx
+
+# ══════════════════════════════════════════════════════════════
+# Training datasets and YOLO training runs — very large, and not
+# something GitHub is designed to hold (your dataset alone is ~7.7GB).
+# ══════════════════════════════════════════════════════════════
+dataset/
+runs/
+*.zip
+*.rar
+
+# ══════════════════════════════════════════════════════════════
+# User-uploaded content at runtime — real inspection photos, golden
+# samples, and Grad-CAM heatmaps generated while the app runs.
+# Folder structure is preserved via .gitkeep; contents are not tracked.
+# ══════════════════════════════════════════════════════════════
+backend/uploads/raw/*
+!backend/uploads/raw/.gitkeep
+backend/uploads/golden_samples/*
+!backend/uploads/golden_samples/.gitkeep
+backend/uploads/heatmaps/*
+!backend/uploads/heatmaps/.gitkeep
+
+# ══════════════════════════════════════════════════════════════
+# OS / editor noise
+# ══════════════════════════════════════════════════════════════
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
