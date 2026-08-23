@@ -65,3 +65,22 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# ══════════════════════════════════════════════════════════════
+# YOLO training-run artifacts (found after the first commit —
+# same category as runs/: confusion matrices, batch previews,
+# results plots. Not source code.)
+# ══════════════════════════════════════════════════════════════
+detect/
+
+# ══════════════════════════════════════════════════════════════
+# Leftover ad-hoc debugging output, not part of the application
+# ══════════════════════════════════════════════════════════════
+backend/debug_lines/
+
+# ══════════════════════════════════════════════════════════════
+# uploads/processed/ — same runtime-generated-content pattern as
+# raw/golden_samples/heatmaps, added for consistency/future-proofing
+# ══════════════════════════════════════════════════════════════
+backend/uploads/processed/*
+!backend/uploads/processed/.gitkeep
