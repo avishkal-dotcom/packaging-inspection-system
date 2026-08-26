@@ -13,9 +13,14 @@ __pycache__/
 *.pyc
 venv/
 env/
+venv/
+env/
 .venv/
+test_venv/
 *.egg-info/
 .pytest_cache/
+htmlcov/
+report.htmlug
 
 # ══════════════════════════════════════════════════════════════
 # Node / Frontend (Vite + React)

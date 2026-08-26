@@ -27,6 +27,7 @@ from app.models.ai.ocr_runner import run_ocr
 from app.services.gradcam_service import generate_efficientnet_gradcam, generate_autoencoder_heatmap
 from app.models.orm.inspection import Inspection
 from app.db.session import get_db
+from app.core.deps import require_role
 
 router = APIRouter(prefix="/analyze", tags=["Analyze"])
 
@@ -38,7 +39,8 @@ async def analyze_image(
     item_id: Optional[int] = Form(None),
     supplier_id: Optional[int] = Form(None),
     expected_barcode: Optional[str] = Form(None),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    _user = Depends(require_role(["inspector"])),
 ):
     Path(UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
     file_extension = Path(image.filename).suffix or ".jpg"
